@@ -21,7 +21,7 @@
   .turnbanner { text-align: center; padding: 10px; border-radius: 10px; margin-bottom: 10px; font-size: 1.1rem; background: #241d14; }
   .turnbanner.mine { background: #3a5a2c; color: #eaffdc; font-weight: bold; }
   .wordline { display: flex; gap: 6px; flex-wrap: wrap; min-height: 52px; align-items: center; padding: 8px; background: #241d14; border-radius: 10px; margin-bottom: 10px; }
-  .wordline .ph { color: #8f8363; font-size: .9rem; }
+  .wordline .ph { color: #c9b98f; font-size: .9rem; }
   .wchip { width: 44px; height: 46px; border-radius: 8px; border: 2px solid #8d8470; background: linear-gradient(180deg, var(--pyr-lite), var(--pyr-mid)); color: #000; font: bold 1.3rem Georgia, serif; position: relative; padding: 0; }
   .wchip.black { background: linear-gradient(180deg, #3b3842, #232128); border-color: #000; color: #e8d5a3; }
   .wchip small { position: absolute; top: 2px; left: 4px; font: bold .6rem Verdana, sans-serif; }
@@ -38,7 +38,8 @@
   .wp-words b { margin-right: 8px; letter-spacing: .04em; } .wp-words i { color: #8f8363; }
   .controls { margin-top: 12px; }
   .controls .row { display: flex; gap: 8px; margin-bottom: 10px; }
-  .hint { color: #b9a87c; font-size: .9rem; margin-top: 6px; line-height: 1.4; }
+  .hint { color: var(--sand); text-shadow: 0 1px 2px #000; font-size: .9rem; margin-top: 6px; line-height: 1.4; }
+  #gameview .hint:not(:empty) { background: rgba(11,10,8,.72); padding: 4px 8px; border-radius: 6px; }
   .scoresmini { display: flex; gap: 12px; flex-wrap: wrap; font-size: .95rem; margin-top: 10px; }
   .hidden { display: none !important; }
   .namebox { text-align: center; padding-top: 8vh; }
