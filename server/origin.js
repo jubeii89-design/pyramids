@@ -7,8 +7,10 @@
 //    a player's socket.
 // A missing Origin header means a non-browser client (the AI test harness),
 // which has no ambient browser credentials to abuse.
+// On Render, RENDER_EXTERNAL_URL (set by the platform, https://<name>.onrender.com)
+// stands in when PUBLIC_ORIGIN is not set, so a fresh deploy needs no config.
 function configured(env) {
-  return String(env.PUBLIC_ORIGIN || '').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
+  return String(env.PUBLIC_ORIGIN || env.RENDER_EXTERNAL_URL || '').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
 }
 
 function originAllowed(originHeader, req, env = process.env) {

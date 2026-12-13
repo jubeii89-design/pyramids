@@ -119,6 +119,5 @@ multi-instance storage, or a rehearsed disaster-recovery process.
   it sends small JSON messages plus one QR PNG per room.
 - Stop the instance between game nights if you want to stretch credits; the
   static IP stays attached (on EC2, an unattached Elastic IP is billed).
-- `render.yaml` uses a paid single-instance plan and mounted persistent disk for
-  the checkpoint; verify current provider plan terms before use. It does not
-  provide backup or disaster recovery; see the README for limits.
+- `render.yaml` is the free, no-setup alternative (Render's free plan: it sleeps
+  when idle and keeps no checkpoint); see the README.

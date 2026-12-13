@@ -2,6 +2,13 @@
 // Per-IP abuse limits that a per-socket message limit cannot give: many
 // sockets from one address creating rooms or guessing 4-letter codes.
 function clientIp(req, env = process.env) {
+  // A header the edge proxy overwrites with the real client address, e.g.
+  // CLIENT_IP_HEADER=cf-connecting-ip behind Cloudflare (Render). Without it
+  // every player on such a host would share the proxy's address and limits.
+  if (env.CLIENT_IP_HEADER) {
+    const v = String(req.headers[env.CLIENT_IP_HEADER.toLowerCase()] || '').trim();
+    if (v) return v;
+  }
   if (env.TRUST_PROXY === '1') {
     const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((s) => s.trim()).filter(Boolean);
     if (xff.length) return xff[xff.length - 1]; // the hop our own proxy appended

@@ -324,6 +324,11 @@ improvement_tree:  # the plan in IMPROVEMENT-PLAN.md as addressable nodes. "do M
       title: polish from a local TV/phone run - tracker rows show the player name on one line (colour in the tooltip), TV lobby is two columns with a Quick rules panel on the right, phone hint text is brighter on a dark backing
       size: S
       acceptance: tracker rows never wrap on the TV; no empty half on the 1920x1080 lobby; ui + tap suites green
+    - id: M2-10
+      status: done
+      title: Render free-plan deploy - render.yaml on plan free (no disk, NODE_ENV production, TRUST_PROXY 1, CLIENT_IP_HEADER cf-connecting-ip); origin.js falls back to RENDER_EXTERNAL_URL when PUBLIC_ORIGIN is unset, so invite links are https and only that origin may open sockets; limits.js clientIp reads CLIENT_IP_HEADER first so players behind the edge proxy do not share one address
+      size: S
+      acceptance: unit tests cover both fallbacks; a production boot with RENDER_EXTERNAL_URL serves https invite links and closes foreign-origin sockets with 1008
   M3:  # Everyone plays (P2) - no bored spectators
     - id: M3-01
       title: waiting-player engagement on the existing draft mirror - emoji reactions floating up the TV; one-tap "will it land?" prediction

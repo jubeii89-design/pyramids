@@ -72,6 +72,13 @@ test('client IP: forwarded header only trusted when TRUST_PROXY=1', () => {
   assert.strictEqual(clientIp(req, { TRUST_PROXY: '1' }), '7.7.7.7');
 });
 
+test('client IP: CLIENT_IP_HEADER (e.g. Cloudflare on Render) wins when present', () => {
+  const req = { headers: { 'cf-connecting-ip': '9.9.9.9', 'x-forwarded-for': '6.6.6.6, 7.7.7.7' }, socket: { remoteAddress: '127.0.0.1' } };
+  const env = { TRUST_PROXY: '1', CLIENT_IP_HEADER: 'CF-Connecting-IP' };
+  assert.strictEqual(clientIp(req, env), '9.9.9.9');
+  assert.strictEqual(clientIp({ headers: { 'x-forwarded-for': '7.7.7.7' }, socket: {} }, env), '7.7.7.7');
+});
+
 test('feedback: 1-500 characters, control characters stripped', () => {
   assert.strictEqual(message({ type: 'feedback', text: '  Great\u0000 game \n ' }).msg.text, 'Great game');
   assert.ok(message({ type: 'feedback', text: '' }).error);

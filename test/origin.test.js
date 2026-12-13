@@ -41,3 +41,12 @@ test('production refuses to start without PUBLIC_ORIGIN', () => {
   assert.doesNotThrow(() => assertConfigured({ NODE_ENV: 'production', PUBLIC_ORIGIN: 'https://p.example' }));
   assert.doesNotThrow(() => assertConfigured({}));
 });
+
+test('on Render, RENDER_EXTERNAL_URL is the public origin unless PUBLIC_ORIGIN is set', () => {
+  const env = { NODE_ENV: 'production', RENDER_EXTERNAL_URL: 'https://crossword-pyramids.onrender.com' };
+  assert.doesNotThrow(() => assertConfigured(env));
+  assert.strictEqual(inviteOrigin(req('x'), env), 'https://crossword-pyramids.onrender.com');
+  assert.ok(originAllowed('https://crossword-pyramids.onrender.com', req('crossword-pyramids.onrender.com'), env));
+  assert.ok(!originAllowed('https://evil.example', req('crossword-pyramids.onrender.com'), env));
+  assert.strictEqual(inviteOrigin(req('x'), { ...env, PUBLIC_ORIGIN: 'https://play.example' }), 'https://play.example');
+});
