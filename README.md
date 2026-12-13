@@ -79,28 +79,26 @@ Change the port with `PORT=8080 npm start` (PowerShell: `$env:PORT=8080; npm sta
 systemd and HTTPS. Verify current instance prices and supported Node version
 before provisioning.
 
-**Hosted single-instance option:**
+**Hosted option (Render, free):**
 
-`render.yaml` is a Render blueprint for the Starter plan and includes a 1 GB
-persistent disk for restart checkpoints. Confirm Render's current plan and disk
-terms before use. Connect the repo at [dashboard.render.com](https://dashboard.render.com)
-→ **New → Blueprint**, and Render builds `main` and serves it at a permanent URL:
+`render.yaml` is a Render Blueprint on the **free** plan. Connect the repo at
+[dashboard.render.com](https://dashboard.render.com) → **New → Blueprint**, pick
+this repo, and click **Apply**. Render builds `main` and serves it at:
 
 ```
-https://crossword-pyramids.onrender.com          ← host screen: /host.html
+https://crossword-pyramids.onrender.com/host.html   ← host screen
 ```
 
-That URL stays stable across deploys, so it is safe to share or bookmark.
-Rooms are saved to the instance's configured persistent disk, letting active
-rooms recover after a process restart. Use one server instance: the local file
-is not shared across replicas and is not a backup.
-This example uses an always-on plan with its persistent disk. Free web services
-may sleep and generally do not provide that disk setup; use them only with an
-explicit no-durability expectation. If a provider plan sleeps, warm the service
-before play. Host/player screens ping `/health` every 10 minutes while open; this
-is only a keep-awake hint and does not preserve state on ephemeral storage.
+No domain, DNS or certificate setup: HTTPS is built in, invite links and the
+allowed socket origin come from `RENDER_EXTERNAL_URL`, and per-player abuse
+limits read Cloudflare's `CF-Connecting-IP` (`CLIENT_IP_HEADER`). Free-plan limits:
 
-If first-request wake delay is not acceptable, choose an always-on plan. Confirm current provider pricing, disk availability, sleep policy and instance-hour limits before choosing; these change over time. Keep one instance because checkpoints are local, and configure `ROOM_STORE_PATH` on the mounted persistent disk.
+- The service sleeps after 15 idle minutes; the first visit then takes about a
+  minute. Open the host page a minute before play.
+- No disk: a restart or redeploy ends games in progress. Fine for a beta; for
+  restart recovery use the Lightsail script or a paid plan with a disk and
+  `ROOM_STORE_PATH` on it.
+- Every push to `main` redeploys automatically. Don't merge mid-game.
 
 ### Dropped phones, reconnecting and public deployment
 
