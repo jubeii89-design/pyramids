@@ -418,15 +418,18 @@ function renderTracker(el, state, names = {}) {
   const rem = state.remaining || {};
   const rows = ['red', 'blue', 'green', 'yellow'].map((c) => {
     const seated = state.players.includes(c);
-    const who = seated && names[c] ? ` — ${escapeHTML(names[c])}` : '';
+    // Seated colours show the player's name (the chip already names the
+    // colour); "Green — Ramses" wrapped over three lines on the TV.
+    const nm = seated && names[c] ? escapeHTML(names[c]) : '';
+    const full = nm ? `${COLOR_NAMES[c]} — ${nm}` : COLOR_NAMES[c];
     return `<div class="trk ${seated ? '' : 'trk-idle'}">
-      <span><span class="chip ${c}"></span>${COLOR_NAMES[c]}${who}</span>
+      <span class="trk-who" title="${full}" aria-label="${full}"><span class="chip ${c}"></span><span class="trk-label">${nm || COLOR_NAMES[c]}</span></span>
       <span class="trk-bar"><i style="width:${((rem[c] || 0) / 30) * 100}%" class="bar-${c}"></i></span>
       <b>${rem[c] || 0}<small>/30</small></b>
     </div>`;
   });
   rows.push(`<div class="trk">
-    <span><span class="chip house"></span>House</span>
+    <span class="trk-who"><span class="chip house"></span><span class="trk-label">House</span></span>
     <span class="trk-bar"><i style="width:${((rem.house || 0) / 36) * 100}%" class="bar-house"></i></span>
     <b>${rem.house || 0}<small>/36</small></b>
   </div>`);

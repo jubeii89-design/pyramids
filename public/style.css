@@ -357,8 +357,10 @@ textarea:focus-visible {
 @keyframes ghostin { from { transform: scale(1.6); opacity: 0; } }
 
 /* ================= Tracker ================= */
-.trk { display: grid; grid-template-columns: minmax(70px, 1fr) minmax(50px, 2fr) auto; gap: 8px; align-items: center; padding: 6px 2px; font-size: .95rem; }
+.trk { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(50px, 2fr) auto; gap: 8px; align-items: center; padding: 6px 2px; font-size: .95rem; }
 .trk-idle { opacity: .5; }
+.trk-who { display: flex; align-items: center; min-width: 0; }
+.trk-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .trk small { opacity: .6; font-weight: normal; }
 .trk-bar { height: 10px; background: #120e09; border-radius: 999px; overflow: hidden; border: 1px solid #5a4520; }
 .trk-bar i { display: block; height: 100%; border-radius: 999px; transition: width .4s; }

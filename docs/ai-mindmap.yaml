@@ -319,6 +319,11 @@ improvement_tree:  # the plan in IMPROVEMENT-PLAN.md as addressable nodes. "do M
       rule: board, cells, tiles and letters are untouched - the theme changes chrome only
       size: M
       acceptance: all suites green; screenshots show unchanged board contrast; every asset has a provenance row in public/assets/ASSETS.md
+    - id: M2-09
+      status: done
+      title: polish from a local TV/phone run - tracker rows show the player name on one line (colour in the tooltip), TV lobby is two columns with a Quick rules panel on the right, phone hint text is brighter on a dark backing
+      size: S
+      acceptance: tracker rows never wrap on the TV; no empty half on the 1920x1080 lobby; ui + tap suites green
   M3:  # Everyone plays (P2) - no bored spectators
     - id: M3-01
       title: waiting-player engagement on the existing draft mirror - emoji reactions floating up the TV; one-tap "will it land?" prediction
